@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patchwerk credits and licences</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--rack:#17181d;--panel:#22242b;--panel2:#2c2f38;--well:#101115;--line:#3a3e49;--silk:#ebe7dc;--dim:#9497a3;--faint:#5f6371;--accent:#e0d0aa;
+--c-source:#ff8020;--c-filter:#1482ff;--c-fx:#ff40aa;--c-mod:#00d678;--c-util:#e0ee28;--c-seq:#8260ff;
+--f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--f-silk:"Barlow Semi Condensed","Arial Narrow",sans-serif;--f-code:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--rack)}
+body{margin:0;background:var(--rack);color:var(--silk);font:400 1rem/1.55 var(--f-body);padding:22px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+main{max-width:1120px;margin:0 auto}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px} a:hover{color:var(--silk)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:0 0 26px}
+.mark{width:136px;height:auto;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}
+h1{font:800 1.25rem/1 var(--f-display);letter-spacing:.02em;margin:0}
+h1 small{font:500 1.25rem/1 var(--f-display);color:var(--faint);margin-left:4px}
+.back{margin-left:auto;font-size:.8125rem;text-decoration:none} .back:hover{color:var(--silk)}
+.sub{color:var(--dim);max-width:64ch;margin:0 0 26px}
+section{background:var(--panel);border:1px solid transparent;border-top:3px solid var(--cc,var(--accent));border-radius:8px;padding:16px 20px 10px;margin:0 0 16px}
+h2{font:800 .8125rem/1 var(--f-silk);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--silk);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cc,var(--accent))}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+p{margin:0 0 12px;color:var(--dim)}
+table{border-collapse:collapse;width:100%}
+td{padding:6px 0;vertical-align:top;border-top:1px solid var(--line);color:var(--silk)} tr:first-child td{border-top:0}
+td:first-child{white-space:nowrap;width:1%;padding-right:16px;color:var(--cc,var(--accent));font:700 14px/1.55 var(--f-silk);letter-spacing:.06em}
+
+.jump{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 22px;font-size:.875rem}
+.small{color:var(--faint);font-size:.8125rem;margin-top:22px}
+@media(max-width:560px){td:first-child{white-space:normal} .back{margin-left:0;width:100%}}
+</style></head><body>
+<main>
+<header class="top"><img class="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMEAAABFCAYAAADzY4JSAAAEYElEQVR4nO2dP4oUQRTGZ5aNTLyAiMkyidDR4JxgTT3AooGCeIANBEGEBYM9gAgaKHsAU/cEIxM1mAyTiHgBE0M1mmFsrOl69e999er7RSqjVu/8vqpXVd3VkwkhhJC2mW5/sb588OfQB2fnn3afJQSdxYsvB31eXtzb+XxUpEWEAMMQkOY59v0JjJVLLlhGETMhCMUVHoaDxNT0VYXABcPRNouCkicLQWjPLS2jGA4bLIAkVx8JXOGJDQfLKduyL/eWMHO3C27tnxPwNmRfRkqeEpiGpA4HRwpd6ZdAko9RTUOHMBRpWDQku4vqL0AaitZHiFDplwZkd2H2wloPBXt4f0wK0GIo2MOHs/vC+7P3ByXprh5XKYfVMFD6w8yvXx78nlenr6bqO8ZaDOV2hQJtX0IqveUaPjXNhSA2FKXCQOkBQzBWLlkpo7aSlxohWNZUNCdITW3hSPXkHaVPU9PHsj8nUAtBreGQTqwpvY7kWUIQKmeqcKGGYxiKRz+fi/6+1QnsXFnyMYquDrnklYZj+HmUULQu/TyT7PuS5m4X3BeCPgGXljcfbr7+759rL7lqy76KlDwlMA1JHY7YUKSq5Ws9ymYeKT2S5GNU09DcoSg1gUULxbwh2V1UfwHSUDy9czfq/0lV02uFIVT6lQHZXZi9sG0oQqUvNYHNdS8Te/gGQxB76/Dbb18hVp1CRwj28OFMQ85utCD7GOhhOOu6oH/Xclmzz6b/fPDnd9Ldx72LNPcD3Z3nXEJ7X2LY40t7+lZkT8Fx60d0DOUeC0WpMEilv+r7f34/S90gw3iXQyiUKst8V5tiQxFby6MtudZYDsGFAGXuMSTVvVW5JrBWnpjzlTgW1RCgSp5rhNBatUEfITaZJc8SgtrlLRWKJw+/T5AmsFojxEZZ8jGgV4dqA0360s9UbzLJvi9pCJJ2sXcXIi1v3n28XeU+xDAMqWWPlTwlMA1BI1UtX8tRNutBKI5On5mRfIxqGpqbUhNYtFBsInv4mmR3Uf0FSEG5sUwrDKHS/75+4/U57VWnEKprsBT0G8tybcrl6uHXBo/Ih29gbT281ggRKv1JZDlj4aUq05CzGzWxIntsGG6c34Ks4deBoUgdDslmIdw+geUHuiUMe3xpT681YZ157ksgvbixeAhQj+hAQyr9r8sfE0RmmV7cqFIOodC67MOeHm3JNZacsrvCCRcCa5KXmsCWuvXbSjhUQ2BdcpRVG2sjBMTEuDV5Q0GZwG4lR318FAm41aHaQJE+1eOjLYaimQttRXpfrM8hJJi/wNpqeS36hkNh7oJCaU36MfqGQlH9BUjhrcPYp4FrUF2DpbCHT0tvMBTwDfSFPbwOPfhLVXyYhhxWpAllx6aPfEddqnBINgvh9gksP9DdAp3nvoQL1+dzjhzFQ4B6RAep68WNKuUQCpTdNn2h92lDl0OUvG26RCOHhOIhoOQkBOmcQBIa7xBQXmKVI+0GEEIIIYQQQiaa/AWtcgP3jgYhUgAAAABJRU5ErkJggg==" width="193" height="69" alt=""><h1>Patchwerk <small>credits</small></h1><a class="back" href="index.html">&larr; Back to Patchwerk</a></header>
+<p class="sub">Patchwerk is free software (GPL-3.0). It stands on other people's work: code it was built on or ported, sound banks and patches it carries, and instruments its modules are modelled on. Each is credited here with its licence. Where code was ported, its original licence notice is kept beside it in the source.</p>
+<nav class="jump"><a href="#platform">Platform</a><a href="#engines">Ported engines</a><a href="#patches">Patches and tones</a><a href="#samples">Samples</a><a href="#ideas">Modelled on</a><a href="#import">Importers</a><a href="#fonts">Fonts</a></nav>
+<section id="platform" style="--cc:var(--accent)"><h2>Platform</h2>
+<table>
+<tr><td>PATCHWERK</td><td>GPL-3.0-only. <a href="https://github.com/MattKuebrich/patchwerk" target="_blank" rel="noopener">Source on GitHub</a>.</td></tr>
+<tr><td>FM1-BASE</td><td><a href="https://github.com/charlesvestal/fm1-base" target="_blank" rel="noopener">fm1-base</a> by Charles Vestal: the FM-1 firmware platform (build, USB, flash, screen). MPL-2.0, file by file.</td></tr>
+<tr><td>FELUCCA-BSP</td><td><a href="https://github.com/hugelton/felucca-bsp" target="_blank" rel="noopener">felucca-bsp</a> by Leo Kuroshita (H&uuml;gelton Instruments), from Felucca: the FM-1's chip support. MPL-2.0.</td></tr>
+</table></section>
+
+<section id="engines" style="--cc:var(--c-source)"><h2>Ported engines</h2>
+<table>
+<tr><td>SY1</td><td>The engine of <a href="https://github.com/fenderberg/fm1-sy1" target="_blank" rel="noopener">fenderberg's SY1</a> (MIT), a Synth1-style polysynth for the FM-1. Its parameter laws and tables come from <a href="https://github.com/chab/oxo_synth2" target="_blank" rel="noopener">oxo_synth2</a>'s measurements of the original (MIT, Fran&ccedil;ois Chabloz and sl23). Synth1 is the work of Daichi Laboratory; SY1 and Patchwerk contain no Synth1 code and are not affiliated with or endorsed by it.</td></tr>
+<tr><td>CZ</td><td>A port of <a href="https://github.com/keremimo/melodee" target="_blank" rel="noopener">Melodee</a>'s CZ engine (GPL-3.0, Kerem Kilic) and MAME's uPD933 model (BSD-3-Clause, Devin Acker). CZ-101 is a trademark of Casio; not affiliated.</td></tr>
+<tr><td>FM-DX</td><td>A port of <a href="https://github.com/aaronsgiles/ymfm" target="_blank" rel="noopener">ymfm</a>'s OPZ (YM2414) model and tables (BSD-3-Clause, Aaron Giles). TX81Z is a trademark of Yamaha; not affiliated.</td></tr>
+<tr><td>SCSYNTH</td><td>Runs SuperCollider SynthDefs with the engine of <a href="https://github.com/little-scale/fm1-synthdef" target="_blank" rel="noopener">little-scale's fm1-synthdef</a> (GPL-3.0-or-later). That engine adapts <a href="https://supercollider.github.io" target="_blank" rel="noopener">SuperCollider</a> 3.14.1 unit generators (James McCartney and contributors, GPL; Gendy by Nick Collins, after Iannis Xenakis; FreeVerb by blackrain) and Mutable Instruments code by &Eacute;milie Gillet (MIT) through Volker B&ouml;hm's <a href="https://github.com/v7b1/mi-UGens" target="_blank" rel="noopener">mi-UGens</a> (MiVerb, MiMu).</td></tr>
+<tr><td>SAMPLE CODEC</td><td>Sounds in the banks are stored with <a href="https://github.com/Daninet/sea-codec" target="_blank" rel="noopener">SEA</a> by Dani Bir&oacute; (MIT), ported for the page and the firmware.</td></tr>
+</table></section>
+
+<section id="patches" style="--cc:var(--c-mod)"><h2>Patches and tones</h2>
+<table>
+<tr><td>SY1 1&ndash;19</td><td>Made for Patchwerk.</td></tr>
+<tr><td>SY1 20&ndash;128</td><td>AZ Bank 1: 109 Synth1 patches by AZur Studio, from <a href="https://bji.yukihotaru.com/synth1.html" target="_blank" rel="noopener">bji.yukihotaru.com</a> ("Synth1 AZ Bank"). Its readme: "This bank is free. CC0 Public domain". Included with the values unchanged (names cut to 15 letters).</td></tr>
+<tr><td>CZ INTERNAL</td><td>64 tones: an INIT tone, picks from the Casio CZ-230S factory presets (as collected in <a href="https://github.com/boffinry/CZ-Presets" target="_blank" rel="noopener">boffinry/CZ-Presets</a>), and PW tones made for Patchwerk.</td></tr>
+<tr><td>FM-DX INTERNAL</td><td>32 voices made for Patchwerk.</td></tr>
+</table></section>
+
+<h2 id="samples" style="margin:26px 0 12px;font:800 15px/1 var(--f-silk);letter-spacing:.12em;text-transform:uppercase">Samples</h2>
+<p class="sub" style="margin-bottom:16px">Where the preset sounds in banks A to D come from. Every sound was converted to mono and compressed and trimmed to fit on the FM-1.</p>
+
+
+<section style="--cc:var(--c-source)"><h2>A &middot; 808 kit</h2>
+<p>The Roland TR-808 Sound Sample Set 1.0.0 by Michael Fischer (Technopolis, 1994), from <a href="https://github.com/tidalcycles/sounds-tr808-fischer" target="_blank" rel="noopener">tidalcycles/sounds-tr808-fischer</a>. Michael Fischer's readme calls them "absolutely free", and that repository carries a CC0 1.0 license.</p>
+<table>
+<tr><td>808 KICK</td><td>bass drum</td></tr><tr><td>808 SNARE</td><td>snare</td></tr><tr><td>808 CLAP</td><td>clap</td></tr><tr><td>808 CHAT</td><td>closed hi-hat</td></tr>
+<tr><td>808 OHAT</td><td>open hi-hat</td></tr><tr><td>808 TOM</td><td>low tom</td></tr><tr><td>808 BELL</td><td>cowbell</td></tr><tr><td>808 RIM</td><td>rimshot (stands in for the crash)</td></tr>
+</table></section>
+
+<section style="--cc:var(--c-fx)"><h2>B &middot; 909 kit</h2>
+<p>The <a href="https://audiorealism.se/TR-909-SamplePack" target="_blank" rel="noopener">TR-909 Sample Pack</a> from AudioRealism: free for personal and commercial use under the pack's license, attribution appreciated. The TR-909 is a registered trademark of Roland Corporation; this pack and Patchwerk are not affiliated with it.</p>
+<table>
+<tr><td>909 KICK</td><td>bass drum</td></tr><tr><td>909 SNARE</td><td>snare</td></tr><tr><td>909 CLAP</td><td>clap</td></tr><tr><td>909 CHAT</td><td>closed hi-hat</td></tr>
+<tr><td>909 OHAT</td><td>open hi-hat</td></tr><tr><td>909 TOM</td><td>low tom</td></tr><tr><td>909 RIM</td><td>rimshot (stands in for the cowbell)</td></tr><tr><td>909 CRASH</td><td>crash cymbal</td></tr>
+</table></section>
+
+<section style="--cc:var(--c-filter)"><h2>C &middot; FM drums</h2>
+<p><a href="https://web.archive.org/web/20260630132228/http://karinto.in/g0org/music/files/hizmi%20-%20Hybrid%20Sample%20Pack%2001.zip" target="_blank" rel="noopener">Hybrid Sample Pack Volume 01</a> by hizmi (Groundzero Organization), made on a Sharp X68000 with Z-Music V2. Its readme says "Can free use it." The original site is offline, so this is an archive copy.</p>
+<table>
+<tr><td>KD_GRAV</td><td>kick</td></tr><tr><td>SD_TAN</td><td>snare</td></tr><tr><td>BIN</td><td>clap</td></tr><tr><td>KIN4</td><td>closed hat</td></tr><tr><td>PISHH</td><td>open hat</td></tr><tr><td>PAON_S</td><td>tom</td></tr><tr><td>CHIN</td><td>bell</td></tr><tr><td>GYUMO_S</td><td>crash</td></tr>
+</table></section>
+
+<section style="--cc:var(--c-mod)"><h2>D &middot; Various</h2>
+<p>All from <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>, and all CC0. Each name links to the sound's page.</p>
+<table>
+<tr><td>PIANO</td><td><a href="https://freesound.org/people/ramas26/sounds/95328/" target="_blank" rel="noopener">piano</a> by ramas26</td></tr>
+<tr><td>CHOIR</td><td><a href="https://freesound.org/people/Exsomniel/sounds/207809/" target="_blank" rel="noopener">Dark Choir 01</a> by Exsomniel (CC0), made with Sytrus in FL Studio</td></tr>
+<tr><td>AMEN</td><td><a href="https://freesound.org/people/Dolfeus/sounds/43389/" target="_blank" rel="noopener">Amen Break &ndash; bar2_2</a> by Dolfeus (CC0)</td></tr>
+<tr><td>SAFARI</td><td><a href="https://freesound.org/people/nemaavla/sounds/318759/" target="_blank" rel="noopener">Safari loop</a> by nemaavla (CC0), recorded on a keyboard</td></tr>
+<tr><td>DRONE</td><td><a href="https://freesound.org/people/Autistic%20Lucario/sounds/195341/" target="_blank" rel="noopener">drone</a> by Autistic Lucario</td></tr>
+<tr><td>BLIP</td><td><a href="https://freesound.org/people/looppool/sounds/13120/" target="_blank" rel="noopener">blip</a> by looppool</td></tr>
+<tr><td>MARIMBA</td><td>a marimba note from <a href="https://freesound.org/people/sgossner/packs/21030/" target="_blank" rel="noopener">VSCO 2 CE &ndash; Percussion &ndash; Marimba</a> by sgossner (Versilian Studios Chamber Orchestra 2, Community Edition)</td></tr>
+<tr><td>SCRATCH</td><td><a href="https://freesound.org/people/hello_flowers/sounds/28681/" target="_blank" rel="noopener">Indu-Scratch</a> by hello_flowers (CC0), a vinyl scratch</td></tr>
+</table></section>
+
+<section id="ideas" style="--cc:var(--c-fx)"><h2>Modelled on</h2>
+<p>Modules written for Patchwerk after an instrument, a paper or an idea. No code from these was used unless it says so.</p>
+<table>
+<tr><td>MODAL PERC</td><td>The string, the stiffness (STRUCT), position (POS), damping and brightness laws and the excitation filter follow Mutable Instruments' <a href="https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/" target="_blank" rel="noopener">Rings</a> (&Eacute;milie Gillet, MIT licence).</td></tr>
+<tr><td>MACRO OSC</td><td>After Mutable Instruments' <a href="https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/" target="_blank" rel="noopener">Plaits</a> (&Eacute;milie Gillet).</td></tr>
+<tr><td>WAVEFOLDER 259</td><td>After the Buchla 259, as modelled in Esqueda, P&ouml;ntynen, V&auml;lim&auml;ki and Parker, "Virtual Analog Buchla 259 Wavefolder" (DAFx-17).</td></tr>
+<tr><td>LIVECODE</td><td>In the way of <a href="https://strudel.cc" target="_blank" rel="noopener">Strudel</a> and <a href="https://tidalcycles.org" target="_blank" rel="noopener">TidalCycles</a>: its screen shows the program as Strudel code, and the page reads Strudel code into it. No Strudel code is used.</td></tr>
+<tr><td>LOSSY</td><td>Inspired by little-scale's <a href="https://github.com/little-scale/mp1-mp2-mp3-for-max" target="_blank" rel="noopener">MP1, MP2 and MP3 for Max</a>: encode, then swap, modulate, freeze, decode.</td></tr>
+<tr><td>BYTEBEAT</td><td>The one-line formula music <a href="http://countercomplex.blogspot.com/2011/10/algorithmic-symphonies-from-one-line-of.html" target="_blank" rel="noopener">viznut</a> started in 2011; its eight formulas are classics from that time, by the people who shared them.</td></tr>
+<tr><td>TURING</td><td>After the Turing Machine (Tom Whitwell, Music Thing Modular).</td></tr>
+<tr><td>GATE DELAY</td><td>After o_C Hemisphere's, itself after the Ladik S-189.</td></tr>
+<tr><td>FLIP-FLOP</td><td>As on the Nord Modular.</td></tr>
+<tr><td>SPECTRA</td><td>After MetaSynth. Its starting picture is Hokusai's <i>The Great Wave off Kanagawa</i> (c. 1831, public domain).</td></tr>
+<tr><td>SAMPLER</td><td>After Ableton's Simpler.</td></tr>
+<tr><td>STRING</td><td>Karplus-Strong plucked string and modal synthesis.</td></tr>
+<tr><td>VOSIM</td><td>After Kaegi and Tempelaars' VOSIM voice synthesis (1978).</td></tr>
+<tr><td>GENDY</td><td>After Iannis Xenakis' dynamic stochastic synthesis.</td></tr>
+</table></section>
+
+<section id="import" style="--cc:var(--c-seq)"><h2>Importers</h2>
+<table>
+<tr><td>NORD G2</td><td>The .pch2 reader uses the module numbers and knob maps of <a href="https://github.com/gleb812/pch2csd" target="_blank" rel="noopener">pch2csd</a> (MIT, Gleb Rogozinsky and contributors).</td></tr>
+<tr><td>NORD G1</td><td>The .pch reader takes module numbers, pin names and parameter orders from the module descriptions of <a href="https://nmedit.sourceforge.net/" target="_blank" rel="noopener">NMEdit</a> (GPL, Christian Schneider and contributors, after Jan Punter's work), as kept in <a href="https://github.com/animatek/Animatek-NME" target="_blank" rel="noopener">Animatek-NME</a>. Nord Modular is a trademark of Clavia; not affiliated.</td></tr>
+</table></section>
+
+<section id="fonts" style="--cc:var(--c-util)"><h2>Fonts</h2>
+<table>
+<tr><td>ON THE FM-1</td><td><a href="https://github.com/jpt/barlow" target="_blank" rel="noopener">Barlow Semi Condensed</a> (The Barlow Project Authors), drawn into the firmware. SIL Open Font License 1.1.</td></tr>
+<tr><td>ON THE PAGE</td><td>Unbounded, Instrument Sans, Barlow Semi Condensed and IBM Plex Mono, from Google Fonts. SIL Open Font License 1.1.</td></tr>
+</table></section>
+
+<p class="small">If you made something here and want it credited differently or taken out, or see something missing, please open an issue on <a href="https://github.com/MattKuebrich/patchwerk" target="_blank" rel="noopener">GitHub</a>.</p>
+</main></body></html>

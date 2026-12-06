@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patchwerk cheatsheet</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#17181d;--dim:#5b5f6b;--faint:#8a8e9a;--line:#dcdde3;--card:#f6f6f8;
+--f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--f-silk:"Barlow Semi Condensed","Arial Narrow",sans-serif;--f-code:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 14px/1.45 var(--f-body);padding:22px 16px 40px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:1100px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.mark{width:136px;height:auto;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}
+h1{font:800 20px/1 var(--f-display);letter-spacing:.02em;margin:0}
+h1 small{font:500 20px/1 var(--f-display);color:var(--faint);margin-left:4px}
+.back{margin-left:auto;font-size:12px;color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+.sub{color:var(--dim);margin:0 0 16px;max-width:80ch}
+.cols{columns:2 340px;column-gap:20px}
+section{--cc:#e8731a;break-inside:avoid;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:6px;padding:10px 14px 6px;margin:0 0 14px}
+section:nth-of-type(5n+2){--cc:#d6409a} section:nth-of-type(5n+3){--cc:#1a6fe0} section:nth-of-type(5n+4){--cc:#0fae6a} section:nth-of-type(5n+5){--cc:#7a56f0}
+section.wide{break-inside:auto}
+h2{font:700 14px/1 var(--f-silk);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 7px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cc);flex:none}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+table{border-collapse:collapse;width:100%}
+td{padding:3px 0;vertical-align:top;border-top:1px solid var(--line)} tr:first-child td{border-top:0}
+td:first-child{white-space:nowrap;padding-right:12px;color:var(--ink);font:700 14px/1.4 var(--f-silk);letter-spacing:.05em}
+.foot{color:var(--faint);font-size:12px;margin:6px 0 0;text-align:right}
+@page{size:auto;margin:10mm}
+@media print{body{padding:0;font-size:10.5px}.back{display:none}section{margin-bottom:7px;padding:7px 11px 3px}td{padding:2px 0}td:first-child{font-size:12px}h2{font-size:12px}h1,h1 small{font-size:16px}.mark{width:100px}.sub{margin-bottom:10px}}
+@media(max-width:560px){td:first-child{white-space:normal} .back{margin-left:0;width:100%}}
+</style></head><body><main>
+<header class="top"><img class="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMEAAABFCAYAAADzY4JSAAAEYElEQVR4nO2dP4oUQRTGZ5aNTLyAiMkyidDR4JxgTT3AooGCeIANBEGEBYM9gAgaKHsAU/cEIxM1mAyTiHgBE0M1mmFsrOl69e999er7RSqjVu/8vqpXVd3VkwkhhJC2mW5/sb588OfQB2fnn3afJQSdxYsvB31eXtzb+XxUpEWEAMMQkOY59v0JjJVLLlhGETMhCMUVHoaDxNT0VYXABcPRNouCkicLQWjPLS2jGA4bLIAkVx8JXOGJDQfLKduyL/eWMHO3C27tnxPwNmRfRkqeEpiGpA4HRwpd6ZdAko9RTUOHMBRpWDQku4vqL0AaitZHiFDplwZkd2H2wloPBXt4f0wK0GIo2MOHs/vC+7P3ByXprh5XKYfVMFD6w8yvXx78nlenr6bqO8ZaDOV2hQJtX0IqveUaPjXNhSA2FKXCQOkBQzBWLlkpo7aSlxohWNZUNCdITW3hSPXkHaVPU9PHsj8nUAtBreGQTqwpvY7kWUIQKmeqcKGGYxiKRz+fi/6+1QnsXFnyMYquDrnklYZj+HmUULQu/TyT7PuS5m4X3BeCPgGXljcfbr7+759rL7lqy76KlDwlMA1JHY7YUKSq5Ws9ymYeKT2S5GNU09DcoSg1gUULxbwh2V1UfwHSUDy9czfq/0lV02uFIVT6lQHZXZi9sG0oQqUvNYHNdS8Te/gGQxB76/Dbb18hVp1CRwj28OFMQ85utCD7GOhhOOu6oH/Xclmzz6b/fPDnd9Ldx72LNPcD3Z3nXEJ7X2LY40t7+lZkT8Fx60d0DOUeC0WpMEilv+r7f34/S90gw3iXQyiUKst8V5tiQxFby6MtudZYDsGFAGXuMSTVvVW5JrBWnpjzlTgW1RCgSp5rhNBatUEfITaZJc8SgtrlLRWKJw+/T5AmsFojxEZZ8jGgV4dqA0360s9UbzLJvi9pCJJ2sXcXIi1v3n28XeU+xDAMqWWPlTwlMA1BI1UtX8tRNutBKI5On5mRfIxqGpqbUhNYtFBsInv4mmR3Uf0FSEG5sUwrDKHS/75+4/U57VWnEKprsBT0G8tybcrl6uHXBo/Ih29gbT281ggRKv1JZDlj4aUq05CzGzWxIntsGG6c34Ks4deBoUgdDslmIdw+geUHuiUMe3xpT681YZ157ksgvbixeAhQj+hAQyr9r8sfE0RmmV7cqFIOodC67MOeHm3JNZacsrvCCRcCa5KXmsCWuvXbSjhUQ2BdcpRVG2sjBMTEuDV5Q0GZwG4lR318FAm41aHaQJE+1eOjLYaimQttRXpfrM8hJJi/wNpqeS36hkNh7oJCaU36MfqGQlH9BUjhrcPYp4FrUF2DpbCHT0tvMBTwDfSFPbwOPfhLVXyYhhxWpAllx6aPfEddqnBINgvh9gksP9DdAp3nvoQL1+dzjhzFQ4B6RAep68WNKuUQCpTdNn2h92lDl0OUvG26RCOHhOIhoOQkBOmcQBIa7xBQXmKVI+0GEEIIIYQQQiaa/AWtcgP3jgYhUgAAAABJRU5ErkJggg==" width="193" height="69" alt=""><h1>Patchwerk <small>cheatsheet</small></h1><a class="back" href="index.html">&larr; Back to the Patchwerk site</a></header>
+<p class="sub">FM-1 keys and shortcuts. “GLO + X” = hold GLO and press X (or tap GLO, then X, with GLO LATCH on).</p>
+<div class="cols">
+<section><h2>Patch screen</h2><table>
+<tr><td>SELECT</td><td>move the cursor, jack to jack (fast turn: module to module; GLO + SELECT: module to module always)</td></tr>
+<tr><td>KNOB 1–4</td><td>parameters of the module under the cursor (GLO held: fine)</td></tr>
+<tr><td>ALGORITHM</td><td>next page of knobs</td></tr>
+<tr><td>SEL</td><td>grab a cable at the cursor; turn to another jack; SEL plugs it in. On a group's box with a cable in hand, SEL opens the group (the cable goes in with you)</td></tr>
+<tr><td>GLO + SEL</td><td>pick up the cable plugged in at the cursor</td></tr>
+<tr><td>GLO + KNOB 1</td><td>tempo</td></tr>
+<tr><td>GLO + ALGORITHM</td><td>zoom the patch view: turn right for bigger (FULL), left for smaller (MEDIUM, then COMPACT); not saved</td></tr>
+<tr><td>GLO + ARP (tap)</td><td>full screen: the patch screen, SEQUENCER, MOD SEQ, CHORD STEPS, GRAVITY, TRACKER fill the screen (tracker: all 16 rows); again to leave</td></tr>
+<tr><td>GLO + SEQ</td><td>patch view size: AUTO (compact when the patch is big), COMPACT, FULL (on the piano roll: its view)</td></tr>
+<tr><td>GLO + PRESETS</td><td>metronome: turn up on, down off (the bottom strip shows ON / OFF; MET in the top bar; any page but the patch list)</td></tr>
+<tr><td>GLO + HOME</td><td>keys play notes / are the BUTTON modules'</td></tr>
+<tr><td>REC</td><td>tap: unplug one cable of the jack (the oldest first) / drop the cable. Hold: delete the module (reconnects its neighbours if AUTO-REPATCH is on)</td></tr>
+<tr><td>GLO + REC (hold)</td><td>delete the module and wire its cables through, whatever AUTO-REPATCH says</td></tr>
+
+<tr><td>FX</td><td>add a module at the cursor (a strip shows where it would go)</td></tr>
+<tr><td>SEL (in the add list)</td><td>wire the module in at the highlighted jack (a cable in hand: it takes its loose end)</td></tr>
+<tr><td>ENV (in the add list)</td><td>add the module unconnected</td></tr>
+<tr><td>GLO + SEL (in the add list)</td><td>replace the module under the cursor, keeping the cables it can</td></tr>
+<tr><td>K1–4 (in the add list)</td><td>list, category, favorites, recents</td></tr>
+
+<tr><td>in the add list</td><td>REC makes a module a favorite (*, kept after restart); KNOB 3 steps round the favorites (*); KNOB 4 steps round the last six added (R); KNOB 2 next category; ALGORITHM turns the pages (what it is, example, picture)</td></tr>
+<tr><td>GLO + OP1–OP4</td><td>add favorite 1–4 at the cursor (patch screen)</td></tr>
+<tr><td>EDIT</td><td>the module page (visualization, all parameters)</td></tr>
+<tr><td>REC (SAMPLER page)</td><td>arm, record IN into its RAM (1 s), stop; SAVE keeps it</td></tr>
+</table></section>
+<section><h2>Screens (a button again: the next page)</h2><table>
+<tr><td>HOME</td><td>the patch; tapped there: the selected module's next knob page</td></tr>
+<tr><td>HOLD HOME</td><td>on the patch screen, as long as REC takes to delete: CPU and battery in the top bar</td></tr>
+<tr><td>ARP</td><td>MATRIX: cables, depth, bypass, replace (again: back)</td></tr>
+<tr><td>LFO</td><td>SONG: snapshot clips, automation lanes (again: back)</td></tr>
+<tr><td>ENV</td><td>PERFORM: eight knobs; again (or ALGORITHM): MUTES, then MUTATE; HOME leaves</td></tr>
+<tr><td>SEQ</td><td>16-step sequencer on the lower keys (again: the next sequencer)</td></tr>
+<tr><td>EDIT</td><td>the module's own screen (again: its connections, then its faces)</td></tr>
+<tr><td>FX</td><td>the add list (again, or ALGORITHM: what it is, example patch, visual)</td></tr>
+<tr><td>PRESETS</td><td>the patch list: new, GENERATE, factory patches, groups, 8 user (GLO + SELECT jumps between sections)</td></tr>
+<tr><td>SAVE</td><td>the menu's pages: SAVE, then SETTINGS, HELP, PATCHES in turn (ALGORITHM turns them too)</td></tr>
+</table></section>
+<section><h2>Playing</h2><table>
+<tr><td>PLAY</td><td>transport (sequencers, clocks follow it)</td></tr>
+<tr><td>keys, OCT</td><td>KEYS module: pitch, gate, velocity</td></tr>
+<tr><td>HOME at power-on</td><td>safe start: a blank patch instead of U1, and without the second core (nothing is deleted)</td></tr>
+</table></section>
+<section><h2>Snapshots &amp; PERFORM</h2><table>
+<tr><td>lower keys 1–8</td><td>recall snapshot 1–8 on PERFORM (SEL held: 9–16)</td></tr>
+<tr><td>SEL + lower keys 1–8</td><td>on the patch screen: recall snapshot 1–8</td></tr>
+<tr><td>GLO + lower keys 1–8</td><td>on any page: SAVE the playing snapshot into that key (SEL held: 9–16)</td></tr>
+<tr><td>ENV + knob</td><td>put a knob on the performance page</td></tr>
+<tr><td>GLO + SAVE</td><td>knob edits reach all snapshots (ALL) / only this one</td></tr>
+</table></section>
+<section><h2>Sequencer steps</h2><table>
+<tr><td>KNOB 2</td><td>ratchet x1–x4, then TIE, then GLIDE (acid slides)</td></tr>
+<tr><td>KNOB 4</td><td>velocity: how solid the bar is; 0 turns the step off, up from 0 turns it on (SEL on a step at 0 turns it on at 78%)</td></tr>
+<tr><td>SEL</td><td>step on / off</td></tr>
+<tr><td>EDIT</td><td>the module's knobs (on the Edit page, SEL comes back to the steps)</td></tr>
+<tr><td>GLO + SEL / GLO + REC</td><td>randomize / clear (clear also takes off ties and glides)</td></tr>
+</table></section>
+<section><h2>Other step pages (SEQ)</h2><table>
+<tr><td>MOD SEQ</td><td>SEL random column, EDIT knobs, GLO + SEL randomize all, GLO + REC clear</td></tr>
+<tr><td>PIANO ROLL</td><td>SELECT time, ALGORITHM pitch, SEL note, REC record; GLO + SEL copy, GLO + REC clear, GLO + SEQ view, GLO + KNOB 4 loop</td></tr>
+<tr><td>TRACKER</td><td>SELECT row, ALGORITHM column, SEL note, REC play in, KNOB 1 note, KNOB 3 command; GLO + SEL randomize, GLO + REC clear</td></tr>
+<tr><td>SPECTRA</td><td>SEL stamp (hold: draw), REC brush, EDIT knobs, KNOB 3 size, KNOB 4 scan; GLO + SEL trace a picture, GLO + REC clear</td></tr>
+<tr><td>TRIG SEQ</td><td>keys 1–4 tracks A–D, OP1–4 track, REC record / stop, SELECT skip a step; GLO + key accent / roll</td></tr>
+</table></section>
+<section><h2>MUTATE (PERFORM, page 3)</h2><table>
+<tr><td>SEL (on the MUTATE module's Edit page)</td><td>open this page</td></tr>
+<tr><td>FX</td><td>nudge: every knob and step a little off</td></tr>
+<tr><td>REC</td><td>roll: new values</td></tr>
+<tr><td>KNOB 1 / KNOB 2</td><td>amount / density (GLO: fine)</td></tr>
+<tr><td>SEL</td><td>lock or unlock the module (top row: all)</td></tr>
+<tr><td>GLO + OCT-</td><td>undo the mutation</td></tr>
+</table></section>
+<section><h2>Song</h2><table>
+<tr><td>LFO</td><td>open / leave SONG</td></tr>
+<tr><td>ALGORITHM</td><td>move between lanes</td></tr>
+<tr><td>GLO + SEL</td><td>duplicate the clip or lane</td></tr>
+<tr><td>GLO + REC</td><td>delete the automation lane</td></tr>
+</table></section>
+<section><h2>Editing</h2><table>
+<tr><td>GLO + OCT−/+</td><td>undo / redo (also brings a deleted module back)</td></tr>
+<tr><td>GLO + ENV / LFO</td><td>copy / paste the module</td></tr>
+<tr><td>GLO + PLAY</td><td>bypass the module</td></tr>
+<tr><td>GLO + EDIT</td><td>module in the voices (poly) or shared</td></tr>
+<tr><td>ARP + KNOB</td><td>hold ARP and turn a knob: it goes on a MOD SEQ lane (one is added); GLO too lets it go</td></tr>
+<tr><td>GLO + FX</td><td>suggest a group: sets of modules that do a whole job (a voice, drums, an FX chain, a mod cluster), the view zooms to fit each; SELECT turns through them, SEL makes one, HOME cancels. On a group: open it, HOME leaves (a cable in hand goes in and out with you)</td></tr>
+<tr><td>GLO + REC</td><td>ungroup</td></tr>
+</table></section>
+<section><h2>Audio and MIDI</h2><table>
+<tr><td>USB</td><td>a USB data cable: the FM-1 is a USB audio device and a USB MIDI device, both named Patchwerk FM-1 (no driver). The 3.5 mm jack is MIDI only</td></tr>
+<tr><td>Audio</td><td>choose Patchwerk FM-1 as the output in the computer's audio settings and play something; AUDIO IN gives its L and R (to effects, a modulator, OUTPUT or a SAMPLER IN: REC records about a second, STORE keeps it)</td></tr>
+<tr><td>MIDI</td><td>notes, bend, mod wheel, sustain (USB or TRS) play KEYS; MIDI IN: four CCs, clock, run; MIDI OUT: notes, two CCs, clock; clock and start/stop drive the transport (MIDI CLOCK OUT sends them); PROGRAM CHANGE setting; hold SEL and move a controller to put its CC on a PERFORM knob</td></tr>
+<tr><td>Web page link</td><td>desktop Chrome or Edge, choose Allow for MIDI devices; close other programs using the FM-1's MIDI port</td></tr>
+</table></section>
+<section><h2>Saving</h2><table>
+<tr><td>SAVE</td><td>the SAVE page (SAVE again: Settings, Help, Patches); SEL stores in the slot; K4: store as a GROUP, inserted from the list</td></tr>
+<tr><td>AUTOSAVE</td><td>setting: an edited user patch is saved 6 s after you stop</td></tr>
+</table></section>
+<section><h2>Settings</h2><table>
+<tr><td>GLO LATCH</td><td>tap GLO then the key, instead of holding</td></tr>
+<tr><td>PALETTE / DARKS</td><td>colors; how deep the dark greys are</td></tr>
+<tr><td>BRIGHTNESS</td><td>100 / 80 / 60 / 40 %</td></tr>
+<tr><td>EDITS</td><td>default for knob edits (this snapshot / all)</td></tr>
+<tr><td>KEY SENSITIVITY</td><td>the KEYS VEL out: OFF, LOW, NORMAL, HIGH</td></tr>
+<tr><td>DIAGNOSTICS</td><td>full screen: flash, RAM, pool, CPU</td></tr>
+<tr><td>CONTROL RATE</td><td>FULL, or QUARTER (slow LFOs, less CPU)</td></tr>
+<tr><td>SAMPLE RATE</td><td>44.1 kHz, 22.05 kHz (half the CPU), AUTO (drops on overload)</td></tr>
+<tr><td>MIDI CLOCK OUT</td><td>send 24 clocks per quarter, start and stop, from the transport (not while synced to an external clock)</td></tr>
+<tr><td>PROGRAM CHANGE</td><td>SNAPSHOT: selects a snapshot. PATCH: 0–7 = U1–U8, 8 on = the factory patches (15 built in, 48 with the factory library)</td></tr>
+<tr><td>STARTUP</td><td>LAST USED (default): the unit comes back to where you left off, edits included, from a hidden copy (not U1–U8) kept a few seconds after you stop editing, never while playing; stopped. U1: starts with U1. BLANK: an empty patch. HOME at power-on is always blank</td></tr>
+<tr><td>AUTO COMPACT</td><td>ON: a big patch shrinks to tags and dots by itself</td></tr>
+<tr><td>DUAL CORE</td><td>experimental: heavy modules on both cores (off to start; HOME at power-on skips it)</td></tr>
+<tr><td>AUTO-REPATCH</td><td>OFF, or ON: deleting a module reconnects its neighbours</td></tr>
+<tr><td>FACTORY RESET</td><td>SEL twice</td></tr>
+</table></section>
+<section><h2>Web patch bay</h2><table>
+<tr><td>drag jack to jack</td><td>patch a cable</td></tr>
+<tr><td>drag a plugged input</td><td>move or pull its cable</td></tr>
+<tr><td>Cmd / Ctrl + drag an output</td><td>pick up the cable already on it</td></tr>
+<tr><td>click a cable</td><td>remove it</td></tr>
+<tr><td>Cmd / Ctrl + Z · + Shift</td><td>undo · redo</td></tr>
+<tr><td>Option / Alt + 1–8</td><td>recall snapshot 1–8 (with Shift: copy the one playing into it)</td></tr>
+<tr><td>Cmd / Ctrl + C · V</td><td>copy · paste the selected module</td></tr>
+</table></section>
+<section><h2>Emulator: computer keyboard</h2><table>
+<tr><td>A – '</td><td>the lower keys (W E R Y U O P [ ] the upper keys, with Caps Lock off)</td></tr>
+<tr><td>Z X · Space</td><td>octave down / up · play / stop</td></tr>
+<tr><td>Caps Lock on</td><td>the keyboard is the panel; keys are held while pressed (GLO + a key = two fingers)</td></tr>
+<tr><td>1 – 6</td><td>FX SEL ENV LFO EDIT GLO</td></tr>
+<tr><td>Q W E R T Y</td><td>HOME SAVE ARP SEQ PLAY REC</td></tr>
+<tr><td>Z X</td><td>OCT− OCT+</td></tr>
+<tr><td>← →  ↑ ↓</td><td>SELECT · ALGORITHM</td></tr>
+<tr><td>7 8 9 0</td><td>knobs 1–4 up (U I O P: down)</td></tr>
+<tr><td>− =</td><td>PRESETS down / up</td></tr>
+</table></section>
+</div>
+<section class="wide"><h2>Signal levels</h2><p style="margin:0 0 8px;color:var(--ink)">Audio is &plusmn;5 V, and the output module scales 5 V to full scale. Pitch is 1 V per octave with 0 V at C4 (261.6 Hz); filter cutoff tracks it too. Gates and triggers are 0 / 5 V: a rising edge above 1 V starts one, and it is released below 0.5 V. Plug several cables into one input and they add, so you rarely need a mixer for CV.</p></section>
+<p class="foot">Patchwerk for the M-VAVE FM-1 &middot; mattkuebrich.com/patchwerk</p>
+</main></body></html>
