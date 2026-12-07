@@ -1,7 +1,7 @@
 /* Patchwerk's service worker. web/build_page.py writes it beside index.html with the version and the list of files filled in.
  * The page and the firmware: the network first (a new release shows at once), the copy kept here when there is no network
  * (the page opens and the emulator plays offline). The fonts: the copy first. Nothing but GET is touched. */
-const CACHE = 'pwdev-v1.0.4-d966ed3b';
+const CACHE = 'pwdev-v1.0.4-768dcbc6';
 const FILES = ["./", "manifest.webmanifest", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png", "cheatsheet.html", "credits.html", "samples.html", "patchwerk-v1.0.4.fwsc"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE)
