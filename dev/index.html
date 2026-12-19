@@ -3752,8 +3752,8 @@ return { productOf, logicalImage, Updater, STOCK_SHA256, IS_OTA };
       else status((e && SAY[e.code] ? SAY[e.code] + (e.detail && e.code === 'mismatch' ? e.detail : '') : 'Install failed: ' + (e && e.message)), 'bad');
       log(String(e && e.stack || e));
     }
-    if (installed && $('fw-lib').checked && !pkgHasLibrary(p.image) && window.pwFactoryAfterInstall) {   /* (a package without the library in it: an older version, or a file of your own: the page sends it) */
-      try { await window.pwFactoryAfterInstall(status, setBar); }
+    if (installed && $('fw-lib').checked && window.pwFactoryAfterInstall) {   /* (a package without the library in it, an older version or a file of your own: the page sends it all; with it, the loader wrote the sounds, and the page sends what is not a bank sound: the patterns, the modlets, the other factory patches) */
+      try { await window.pwFactoryAfterInstall(status, setBar, pkgHasLibrary(p.image)); }
       catch (e) { status('Done. The FM-1 runs Patchwerk, but the factory sounds were not sent (' + (e && e.message || e) + '). Link the FM-1 below and use "Send all".', 'bad'); log(String(e && e.stack || e)); }
     }
     keepOff();
@@ -5050,15 +5050,21 @@ function pwFactoryTotal() {
 async function pwSessionBegin(total) { try { await bankAsk([16, 1, ...le32(total)], 3000); return true; } catch (e) { return false; } }
 async function pwSessionEnd() { try { await bankAsk([16, 0], 3000); } catch (e) {} }
 /* the install's "Load the factory sample banks" box: once the new firmware has restarted, link to it and send A-D (all 32 sounds) */
-window.pwFactoryAfterInstall = async function (say, bar) {
+window.pwFactoryAfterInstall = async function (say, bar, inPackage) {
   const nap = (ms) => new Promise((r) => setTimeout(r, ms));
-  if (!FACTORY_BANK.length) throw new Error('this page has no factory sounds');
-  say('Done. Waiting for the FM-1 to restart before loading the factory sounds…', 'good'); bar(100);
+  if (!inPackage && !FACTORY_BANK.length) throw new Error('this page has no factory sounds');
+  say(inPackage ? 'Done. Waiting for the FM-1 to restart before loading the modlets and patterns…' : 'Done. Waiting for the FM-1 to restart before loading the factory sounds…', 'good'); bar(100);
   if (LINK.on) await linkStop();     /* (a link to the old firmware died with its restart) */
   await nap(1500);   /* (it is up again about a second after the install ends; polling from here, not a long wait: a person must not think it has stopped) */
   for (let t = 0; t < 24 && !LINK.on; t++) { await linkStart(true); if (!LINK.on) await nap(1000); }
   if (!LINK.on) throw new Error('the FM-1 did not answer on USB');
   await nap(800);
+  if (inPackage) {   /* (the sounds are on it already, from the package: the page's own list of them, and what else is there, is read from the FM-1) */
+    await bankRead(); bankRender();
+    const sess = await pwSessionBegin(19000 + 400 + 400 * (typeof MODLET_LIB !== 'undefined' ? MODLET_LIB.length : 21));
+    try { await pwFactoryRest(say, true); } finally { if (sess) await pwSessionEnd(); }
+    return;
+  }
   for (const base of [0, 24]) for (let k = 0; k < 16; k++) { const i = base + k; BANK.slots[i] = bankFactorySound(k + (base ? 16 : 0)); bankPush(i); bankSave(i); }
   bankRender();
   say('Done. Sending the factory sounds to the FM-1: keep this page open…', 'good');
@@ -5094,11 +5100,11 @@ async function pwFactoryPatches(say, which) {
   return code !== 0 ? 'factory patches: ' + (code < 0 ? 'the FM-1 did not answer' : (BANK_WHY[code] || 'error ' + code)) : '';
 }
 /* the rest of the factory library, after the sounds: the four LIVECODE starter patterns, every modlet (CZ, FM-DX and SY1 keep their own built-in sounds) */
-async function pwFactoryRest(say) {
+async function pwFactoryRest(say, fromPackage) {
   const bad = [];
   if (window.codeFactory) { say('Done. Sending the four starter patterns to the FM-1…', 'good'); const r = await window.codeFactory(true); if (r && r.ok === false) bad.push('patterns: ' + r.msg); }
   if (window.modletAllOn) { say('Done. Turning the modlets on in the FM-1…', 'good'); const r = await window.modletAllOn(); if (!r.ok) bad.push('modlets: ' + r.msg); }
-  { const e = await pwFactoryPatches(say); if (e) bad.push(e); }
+  if (!(fromPackage && facxState().fac)) { const e = await pwFactoryPatches(say); if (e) bad.push(e); }   /* (from the package: the other factory patches only if the loader did not already put them there) */
   say(bad.length ? 'The factory library is on the FM-1 except: ' + bad.join('; ') + '. Link the FM-1 below and use the library buttons.' : 'Done. The FM-1 runs Patchwerk and has the factory library: the sounds in A to D, ' + 'four LIVECODE patterns, the modlets, the SY1, CZ and FM-DX factory patches and the factory patches that are not in the firmware.', bad.length ? 'bad' : 'good');
 }
 /* the Library page's "Load the factory library" button: all of it, to a linked FM-1 (or this page and its emulator when there is none) */
